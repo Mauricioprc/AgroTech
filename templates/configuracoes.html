@@ -9,17 +9,6 @@
         <h1>Configurações</h1>
     </header>
     <main class="detalhe-conteudo">
-        <form method="post" class="cartao form-config">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-            <div class="campo">
-                <label for="validade_dias">Validade padrão do orçamento (dias)</label>
-                <input type="text" inputmode="numeric" id="validade_dias" name="validade_dias" value="{{ validade_dias }}">
-            </div>
-
-            <button type="submit" class="botao botao-primario">Salvar</button>
-        </form>
-
         <div class="cartao">
             <div class="linha-dado">
                 <span>Último backup baixado</span>

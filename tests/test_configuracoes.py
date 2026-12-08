@@ -18,44 +18,11 @@ def test_configuracoes_mostra_padroes(client):
     login(client)
     resposta = client.get("/configuracoes")
     assert resposta.status_code == 200
-    html = resposta.get_data(as_text=True)
-    assert 'value="15"' in html
-    assert "nunca" in html
+    assert "nunca" in resposta.get_data(as_text=True)
 
 
-def test_salvar_configuracoes_atualiza_padroes(client):
+def test_novo_orcamento_usa_validade_padrao_fixa(client):
     login(client)
-    token = _csrf(client, "/configuracoes")
-    resposta = client.post(
-        "/configuracoes",
-        data={
-            "csrf_token": token,
-            "validade_dias": "30",
-        },
-    )
-    assert resposta.status_code == 302
-
-    resposta = client.get("/configuracoes")
-    html = resposta.get_data(as_text=True)
-    assert 'value="30"' in html
-
-
-def test_salvar_configuracoes_sem_csrf_falha(client):
-    login(client)
-    resposta = client.post(
-        "/configuracoes", data={"validade_dias": "30"}
-    )
-    assert resposta.status_code == 400
-
-
-def test_novo_orcamento_usa_validade_padrao_configurada(client):
-    login(client)
-    token = _csrf(client, "/configuracoes")
-    client.post(
-        "/configuracoes",
-        data={"csrf_token": token, "validade_dias": "20"},
-    )
-
     token = _csrf(client, "/orcamentos/novo")
     resposta = client.post(
         "/orcamentos/novo",
@@ -72,7 +39,7 @@ def test_novo_orcamento_usa_validade_padrao_configurada(client):
         "SELECT validade_dias FROM orcamentos WHERE id = ?", (orcamento_id,)
     ).fetchone()[0]
     conn.close()
-    assert validade_dias == 20
+    assert validade_dias == 15
 
 
 def test_backup_exige_login(client):

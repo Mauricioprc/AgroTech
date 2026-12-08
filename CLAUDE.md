@@ -67,11 +67,14 @@ código para uma marca e um ramo diferentes (oficina mecânica agrícola).
 Tabelas mínimas:
 - `usuarios` (id, nome_usuario, senha_hash)
 - `orcamentos` (id, cliente_nome, telefone, cidade, veiculo, data,
-  validade_dias, criado_em, editado_em, criado_por)
+  validade_dias, criado_em, editado_em, criado_por) — `validade_dias`
+  grava sempre o padrão fixo (15 dias, `VALIDADE_DIAS_PADRAO` em
+  `orcamentos.py`); não é mais configurável nem aparece no PDF.
 - `itens` (id, orcamento_id, descricao, quantidade, preco_centavos, ordem)
 - `pdf_enviados` (id, orcamento_id, enviado_em, arquivo/blob) — cópia do PDF
   no momento do envio
-- `configuracoes` (chave, valor) — validade padrão (15 dias)
+- `configuracoes` (chave, valor) — só guarda a data do último backup
+  baixado
 - **Valores em centavos (inteiro).** Nunca float para dinheiro.
 - **Sem número de orçamento.** Não buscar por id.
 - Sem importação inicial: a lista de descrições começa **vazia** e aprende
@@ -108,7 +111,7 @@ Tabelas mínimas:
    quando houver. Botões: **Enviar por WhatsApp**, **Baixar PDF**, **Editar**,
    **Excluir** (com confirmação). Mostrar "editado em ..." quando editado
    depois do envio.
-6. **Configurações (simples):** validade padrão, Baixar backup.
+6. **Configurações (simples):** data do último backup, Baixar backup.
 
 ## PDF
 - Modelo visual: o **talão de papel pré-impresso real do AgroTech** (foto
@@ -140,9 +143,9 @@ Tabelas mínimas:
   herdado do MagelaDiesel — considerar definitivo).
 - Rodapé: **banda preta arredondada** com o texto branco centralizado
   **"AGRADECEMOS A PREFERÊNCIA."** (substituiu o antigo "Obrigado! Volte
-  Sempre!"). Sem linha de validade no PDF (removida a pedido do Maurício —
-  a validade padrão em Configurações continua existindo, só não aparece
-  mais impressa).
+  Sempre!"). Sem linha de validade no PDF nem tela de configuração pra ela
+  (removidas a pedido do Maurício — `validade_dias` grava sempre o padrão
+  fixo de 15 dias, só não é mais configurável nem impressa).
 - **Regra de ajuste automático para caber na página:** igual ao MagelaDiesel
   (ver `pdf.py`): tamanho normal → compacto → segunda página, com cabeçalho
   da tabela repetido e "Pág. 1/2".

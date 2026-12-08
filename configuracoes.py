@@ -11,8 +11,6 @@ from horario import agora
 
 bp = Blueprint("configuracoes", __name__, url_prefix="/configuracoes")
 
-VALIDADE_DIAS_PADRAO = 15
-
 CHAVE_ULTIMO_BACKUP = "ultimo_backup_em"
 DIAS_AVISO_BACKUP = 7
 
@@ -39,29 +37,13 @@ def ultimo_backup_info():
     return momento.strftime("%d/%m/%y, às %H:%M"), dias_atras
 
 
-@bp.route("", methods=["GET", "POST"])
+@bp.route("", methods=["GET"])
 @login_required
 def configuracoes():
-    if request.method == "POST":
-        validate_csrf_or_abort()
-
-        validade_str = request.form.get("validade_dias", "").strip()
-        validade_dias = (
-            int(validade_str) if validade_str.isdigit() and int(validade_str) > 0
-            else VALIDADE_DIAS_PADRAO
-        )
-
-        _definir_configuracao("validade_dias_padrao", str(validade_dias))
-
-        flash("Configurações salvas.", "sucesso")
-        return redirect(url_for("configuracoes.configuracoes"))
-
-    validade_dias = int(obter_configuracao("validade_dias_padrao", VALIDADE_DIAS_PADRAO))
     ultimo_backup_formatado, dias_desde_backup = ultimo_backup_info()
 
     return render_template(
         "configuracoes.html",
-        validade_dias=validade_dias,
         ultimo_backup_formatado=ultimo_backup_formatado,
         aviso_backup=dias_desde_backup is None or dias_desde_backup > DIAS_AVISO_BACKUP,
         dias_aviso_backup=DIAS_AVISO_BACKUP,

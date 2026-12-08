@@ -16,7 +16,7 @@ from flask import (
 
 from auth import login_required
 from csrf import validate_csrf_or_abort
-from db import get_db, obter_configuracao
+from db import get_db
 from dinheiro import centavos_para_reais, string_para_centavos
 from horario import agora, hoje
 from pdf import gerar_pdf_orcamento, gerar_preview_png
@@ -279,9 +279,7 @@ def _dados_pdf_a_partir_do_form(form):
         "cidade": form.get("cidade", "").strip(),
         "veiculo": form.get("veiculo", "").strip(),
         "data": form.get("data", "").strip() or hoje().isoformat(),
-        "validade_dias": int(
-            obter_configuracao("validade_dias_padrao", VALIDADE_DIAS_PADRAO)
-        ),
+        "validade_dias": VALIDADE_DIAS_PADRAO,
     }
     return orcamento, itens
 
@@ -631,7 +629,7 @@ def _salvar(orcamento_id):
                 cidade,
                 veiculo,
                 data_str,
-                int(obter_configuracao("validade_dias_padrao", VALIDADE_DIAS_PADRAO)),
+                VALIDADE_DIAS_PADRAO,
                 agora_str,
                 g.usuario["id"],
             ),

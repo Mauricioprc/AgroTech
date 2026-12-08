@@ -167,7 +167,3 @@ def test_sem_itens_nao_quebra():
     assert _contar_paginas(pdf_bytes) == 1
 
 
-def test_validade_dias_do_orcamento_aparece_no_rodape():
-    pdf_30_dias = gerar_pdf_orcamento(_orcamento_fake(validade_dias=30), _itens_fake(1))
-    pdf_15_dias = gerar_pdf_orcamento(_orcamento_fake(validade_dias=15), _itens_fake(1))
-    assert pdf_30_dias != pdf_15_dias
