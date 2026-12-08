@@ -113,11 +113,14 @@ Tabelas mínimas:
 ## PDF
 - Modelo visual: o **talão de papel pré-impresso real do AgroTech** (foto
   enviada pelo Maurício), não mais o layout herdado do MagelaDiesel.
-- Cabeçalho: banda preta arredondada no topo. À esquerda, etiqueta branca
-  com a logo (`static/img/LogoAgroTech.png`, já traz o nome escrito — ver
-  seção Visual). À direita, caixa cinza-escuro com texto branco: nome
-  "AgroTech Mecânica Diesel", endereço, cidade/UF/CEP, CNPJ, e ícone do
-  WhatsApp (`static/img/whatsapp.png`) + `CONTATO_NOME` ("Lucas") +
+- Cabeçalho: faixa **totalmente preta** no topo, sem cards/caixas. À
+  esquerda, a logo com fundo preto (`static/img/LogoAgroTech-preto.png`,
+  diferente da `LogoAgroTech.png` com fundo branco usada no login/Início —
+  ver seção Visual), solta direto na faixa (sem etiqueta atrás, já que o
+  fundo dela já é preto). À direita, dados soltos em texto branco,
+  encostados na margem direita (sem caixa): nome "AgroTech Mecânica
+  Diesel", endereço, cidade/UF/CEP, CNPJ, e ícone do WhatsApp
+  (`static/img/whatsapp.png`) + `CONTATO_NOME` ("Lucas") +
   `CONTATO_TELEFONE` ("(35) 9.8892-2507"). Constantes em `pdf.py`:
   `ENDERECO`, `CIDADE_UF_CEP`, `CNPJ`, `CONTATO_NOME`, `CONTATO_TELEFONE`.
 - **Sem logos de marcas parceiras** (New Holland, Bosch, Case IH, CAT,

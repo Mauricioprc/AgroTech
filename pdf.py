@@ -65,7 +65,6 @@ ALTURA_GARANTIA = 16
 ALTURA_RODAPE = 46  # linha de validade + banda final "Agradecemos a preferência"
 
 COR_PRETO = (0.102, 0.102, 0.102)  # #1A1A1A, igual ao --preto do app
-COR_CINZA_ESCURO = (0.18, 0.18, 0.18)  # #2E2E2E, caixa de contato no cabeçalho
 
 ENDERECO = "Av. Dona Alzira Vieira, 462 - Magnólia"
 CIDADE_UF_CEP = "Boa Esperança - MG, 37170-000"
@@ -156,8 +155,8 @@ def _altura_disponivel_para_itens(modo, com_bloco_final):
     return disponivel
 
 
-# Deriva de _desenhar_cabecalho: banda (78) + respiro até o bloco do cliente.
-ALTURA_CABECALHO = 100
+# Deriva de _desenhar_cabecalho: banda preta (80) + respiro até o cliente (22).
+ALTURA_CABECALHO = 102
 ALTURA_INFO_CLIENTE = 54
 
 
@@ -199,77 +198,61 @@ def _paginar(linhas, modo):
 
 
 def _desenhar_cabecalho(c, orcamento):
-    """Banda escura no topo (igual ao talão): logo numa etiqueta branca à
-    esquerda, caixa cinza-escura com nome/endereço/CNPJ/WhatsApp à direita.
+    """Topo totalmente preto (sem cards): a logo (já com fundo preto) solta
+    à esquerda, e os dados de contato em branco encostados na margem
+    direita, sem caixa nem etiqueta por trás.
     """
     y_topo = PAGINA_H - MARGEM_TOPO
-    banda_altura = 78
+    banda_altura = 80
     banda_y = y_topo - banda_altura
 
     c.setFillColorRGB(*COR_PRETO)
-    c.roundRect(MARGEM_X, banda_y, LARGURA_UTIL, banda_altura, 10, stroke=0, fill=1)
+    c.rect(MARGEM_X, banda_y, LARGURA_UTIL, banda_altura, stroke=0, fill=1)
 
-    # Etiqueta branca com a logo (a logo já traz o nome escrito nela).
-    pad_externo = 8
-    pad_interno = 5
-    logo_arquivo = os.path.join(IMG_DIR, "LogoAgroTech.png")
+    # A logo já tem fundo preto — desenhada direto na banda, sem card atrás.
+    pad = 10
+    logo_arquivo = os.path.join(IMG_DIR, "LogoAgroTech-preto.png")
     logo_w_px, logo_h_px = ImageReader(logo_arquivo).getSize()
-    etiqueta_altura = banda_altura - 2 * pad_externo
-    logo_altura = etiqueta_altura - 2 * pad_interno
+    logo_altura = banda_altura - 2 * pad
     logo_largura = logo_altura * logo_w_px / logo_h_px
-    etiqueta_largura = logo_largura + 2 * pad_interno
-    etiqueta_x = MARGEM_X + pad_externo
-    etiqueta_y = banda_y + pad_externo
-
-    c.setFillColorRGB(1, 1, 1)
-    c.roundRect(etiqueta_x, etiqueta_y, etiqueta_largura, etiqueta_altura, 6, stroke=0, fill=1)
     c.drawImage(
         logo_arquivo,
-        etiqueta_x + pad_interno,
-        etiqueta_y + pad_interno,
+        MARGEM_X + pad,
+        banda_y + pad,
         width=logo_largura,
         height=logo_altura,
         mask="auto",
     )
 
-    # Caixa cinza-escura com os dados de contato, encostada na direita.
-    caixa_largura = 215
-    caixa_altura = banda_altura - 2 * pad_externo
-    caixa_x = MARGEM_X + LARGURA_UTIL - pad_externo - caixa_largura
-    caixa_y = banda_y + pad_externo
-
-    c.setFillColorRGB(*COR_CINZA_ESCURO)
-    c.roundRect(caixa_x, caixa_y, caixa_largura, caixa_altura, 6, stroke=0, fill=1)
-
-    texto_x = caixa_x + 10
-    topo_texto_y = caixa_y + caixa_altura - 12
+    # Dados de contato em branco, sem caixa, encostados na margem direita.
+    direita_x = MARGEM_X + LARGURA_UTIL
+    topo_texto_y = banda_y + banda_altura - 16
     espaco_linha = 11
 
     c.setFillColorRGB(1, 1, 1)
     c.setFont(FONTE_NEGRITO, 9)
-    c.drawString(texto_x, topo_texto_y, "AgroTech Mecânica Diesel")
+    c.drawRightString(direita_x, topo_texto_y, "AgroTech Mecânica Diesel")
 
     c.setFont(FONTE, 6.5)
-    c.drawString(texto_x, topo_texto_y - espaco_linha, ENDERECO)
-    c.drawString(texto_x, topo_texto_y - 2 * espaco_linha, CIDADE_UF_CEP)
-    c.drawString(texto_x, topo_texto_y - 3 * espaco_linha, CNPJ)
+    c.drawRightString(direita_x, topo_texto_y - espaco_linha, ENDERECO)
+    c.drawRightString(direita_x, topo_texto_y - 2 * espaco_linha, CIDADE_UF_CEP)
+    c.drawRightString(direita_x, topo_texto_y - 3 * espaco_linha, CNPJ)
 
     linha_contato_y = topo_texto_y - 4 * espaco_linha
-    icone_tamanho = 9
+    c.setFont(FONTE_NEGRITO, 8)
+    texto_contato = f"{CONTATO_NOME} · {CONTATO_TELEFONE}"
+    largura_contato = pdfmetrics.stringWidth(texto_contato, FONTE_NEGRITO, 8)
+    icone_tamanho = 10
+    icone_x = direita_x - largura_contato - icone_tamanho - 3
     c.drawImage(
         os.path.join(IMG_DIR, "whatsapp.png"),
-        texto_x,
+        icone_x,
         linha_contato_y - 1.5,
         width=icone_tamanho,
         height=icone_tamanho,
         mask="auto",
     )
-    c.setFont(FONTE_NEGRITO, 8)
-    c.drawString(
-        texto_x + icone_tamanho + 3,
-        linha_contato_y,
-        f"{CONTATO_NOME} · {CONTATO_TELEFONE}",
-    )
+    c.drawString(icone_x + icone_tamanho + 3, linha_contato_y, texto_contato)
 
     c.setFillColorRGB(0, 0, 0)
     return banda_y - 22
