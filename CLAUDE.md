@@ -84,9 +84,11 @@ Tabelas mínimas:
 - Paleta da marca: **preto** (`--preto`, textos de destaque, ícones, bordas,
   botões) e **amarelo** (`--amarelo`, só em fundos sólidos de destaque, ex. o
   quadro "Fazer orçamento" na Início) — nada de azul.
-- A logo (`static/img/LogoAgroTech.png`) já traz o nome "AgroTech Mecânica
+- A logo (`static/img/LogoAgroTech-preto.png`, fundo preto — usada em
+  login, Início e cabeçalho do PDF) já traz o nome "AgroTech Mecânica
   Diesel" escrito nela: não repetir o nome em texto ao lado/abaixo da logo
-  (login, Início, cabeçalho do PDF) — só a logo, grande.
+  — só a logo, grande. `LogoAgroTech.png` (fundo branco) não é mais usada
+  em nenhuma tela; mantida só por precaução.
 
 ## Telas (mobile-first, 390px de largura de referência)
 1. **Entrar:** logo grande (sem texto "AgroTech" repetido), Usuário, Senha,
@@ -118,9 +120,11 @@ Tabelas mínimas:
   enviada pelo Maurício), não mais o layout herdado do MagelaDiesel.
 - Cabeçalho: faixa **totalmente preta** no topo, sem cards/caixas. À
   esquerda, a logo com fundo preto (`static/img/LogoAgroTech-preto.png`,
-  diferente da `LogoAgroTech.png` com fundo branco usada no login/Início —
-  ver seção Visual), solta direto na faixa (sem etiqueta atrás, já que o
-  fundo dela já é preto). À direita, dados soltos em texto branco,
+  mesma do login/Início — ver seção Visual), solta direto na faixa (sem
+  etiqueta atrás, já que o fundo dela já é preto). Imagem mantida pequena
+  (640px de largura) de propósito: o reportlab recodifica a imagem inteira
+  toda vez que gera o PDF, então um arquivo grande deixa a pré-visualização
+  perceptivelmente lenta. À direita, dados soltos em texto branco,
   encostados na margem direita (sem caixa): nome "AgroTech Mecânica
   Diesel", endereço, cidade/UF/CEP, CNPJ, e ícone do WhatsApp
   (`static/img/whatsapp.png`) + `CONTATO_NOME` ("Lucas") +
