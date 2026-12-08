@@ -58,6 +58,13 @@ button {
     text-align: center;
 }
 
+.login-logo-fundo {
+    background: var(--preto);
+    border-radius: 16px;
+    padding: 20px 28px;
+    display: inline-flex;
+}
+
 .login-logo {
     width: 220px;
     height: auto;
@@ -148,9 +155,17 @@ input[type="search"] {
     flex: 1;
 }
 
+.topo-logo-fundo {
+    background: var(--preto);
+    border-top: 4px solid var(--amarelo);
+    border-radius: 0 0 8px 8px;
+    padding: 4px 10px 2px;
+    display: inline-flex;
+}
+
 .topo-logo {
-    width: 68px;
-    height: 60px;
+    width: 60px;
+    height: 48px;
     object-fit: contain;
 }
 

@@ -3,7 +3,9 @@
 {% block conteudo %}
 <div class="tela-login">
     <div class="login-topo">
-        <img src="{{ url_for('static', filename='img/LogoAgroTech.png') }}" alt="Logo AgroTech" class="login-logo">
+        <div class="login-logo-fundo">
+            <img src="{{ url_for('static', filename='img/LogoAgroTech-preto.png') }}" alt="Logo AgroTech" class="login-logo">
+        </div>
         <p>Orçamentos da oficina</p>
     </div>
     <form method="post" class="login-form">
