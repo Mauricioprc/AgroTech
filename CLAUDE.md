@@ -127,8 +127,8 @@ Tabelas mínimas:
   Delphi): o talão real do AgroTech não tem essas logos — pendência das
   versões anteriores agora resolvida (confirmado pelo próprio modelo).
 - Campos do cliente em lista vertical: "Cliente:", "Veículo:" + "Telefone:",
-  "Cidade:" + "Data:". Título **"ORÇAMENTO"** à direita, na linha do
-  "Cliente:". Sem o campo "Horímetro" do talão de papel (não existe no
+  "Cidade:" + "Data:". Sem título "ORÇAMENTO" (removido, não era
+  necessário) e sem o campo "Horímetro" do talão de papel (não existe no
   sistema, por pedido do Maurício).
 - Tabela com **2 colunas**: "DESCRIÇÃO" (quantidade >1 vira prefixo
   `"2x ..."` dentro da descrição) e "VALOR (R$)" (valor já multiplicado pela
@@ -138,10 +138,11 @@ Tabelas mínimas:
 - Abaixo da tabela: **"Garantia de 90 dias por defeito de montagem"** (texto
   definido pelo Maurício, substituiu o antigo "por Defeito de Fábrica"
   herdado do MagelaDiesel — considerar definitivo).
-- Rodapé: linha pequena cinza "Orçamento válido por N dias" (padrão 15,
-  ajustável nas configurações) seguida de uma **banda preta arredondada**
-  com o texto branco centralizado **"AGRADECEMOS A PREFERÊNCIA."**
-  (substituiu o antigo "Obrigado! Volte Sempre!").
+- Rodapé: **banda preta arredondada** com o texto branco centralizado
+  **"AGRADECEMOS A PREFERÊNCIA."** (substituiu o antigo "Obrigado! Volte
+  Sempre!"). Sem linha de validade no PDF (removida a pedido do Maurício —
+  a validade padrão em Configurações continua existindo, só não aparece
+  mais impressa).
 - **Regra de ajuste automático para caber na página:** igual ao MagelaDiesel
   (ver `pdf.py`): tamanho normal → compacto → segunda página, com cabeçalho
   da tabela repetido e "Pág. 1/2".

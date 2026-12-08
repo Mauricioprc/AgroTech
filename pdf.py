@@ -62,7 +62,7 @@ MODO_COMPACTO = {"fonte": 8, "linha": 14}
 
 ALTURA_CABECALHO_TABELA = 18
 ALTURA_GARANTIA = 16
-ALTURA_RODAPE = 46  # linha de validade + banda final "Agradecemos a preferência"
+ALTURA_RODAPE = 30  # espaço até a banda final "Agradecemos a preferência"
 
 COR_PRETO = (0.102, 0.102, 0.102)  # #1A1A1A, igual ao --preto do app
 
@@ -288,11 +288,6 @@ def _desenhar_info_cliente(c, orcamento, y):
     tamanho = 11
     coluna_2 = MARGEM_X + LARGURA_UTIL * 0.52
 
-    c.setFont(FONTE_NEGRITO, 16)
-    titulo = "ORÇAMENTO"
-    largura_titulo = pdfmetrics.stringWidth(titulo, FONTE_NEGRITO, 16)
-    c.drawString(MARGEM_X + LARGURA_UTIL - largura_titulo, y, titulo)
-
     c.setFont(FONTE, tamanho)
     c.drawString(MARGEM_X, y, f"Cliente: {(orcamento['cliente_nome'] or '').upper()}")
 
@@ -361,15 +356,9 @@ def _desenhar_linha(c, y, altura, linhas_descricao, valor, modo, negrito=False, 
     return y - altura
 
 
-def _desenhar_garantia_e_rodape(c, y, orcamento):
+def _desenhar_garantia_e_rodape(c, y):
     c.setFont(FONTE_NEGRITO, 10)
     c.drawString(MARGEM_X, y - 14, TEXTO_GARANTIA)
-
-    c.setFillColorRGB(0.45, 0.45, 0.45)
-    c.setFont(FONTE, 8)
-    dias = orcamento["validade_dias"] or 15
-    c.drawString(MARGEM_X, y - 30, f"Orçamento válido por {dias} dias")
-    c.setFillColorRGB(0, 0, 0)
 
     banda_altura = 26
     banda_y = MARGEM_BASE
@@ -456,7 +445,7 @@ def gerar_pdf_orcamento(orcamento, itens):
                 rotulo="TOTAL",
             )
 
-            _desenhar_garantia_e_rodape(c, y, orcamento)
+            _desenhar_garantia_e_rodape(c, y)
 
         c.showPage()
 
