@@ -46,7 +46,7 @@ def _registrar_fontes():
 
 
 PAGINA_W, PAGINA_H = A4
-MARGEM_X = 42
+MARGEM_X = 26
 MARGEM_TOPO = 30
 MARGEM_BASE = 30
 LARGURA_UTIL = PAGINA_W - 2 * MARGEM_X
@@ -155,9 +155,9 @@ def _altura_disponivel_para_itens(modo, com_bloco_final):
     return disponivel
 
 
-# Deriva de _desenhar_cabecalho: banda preta (80) + respiro até o cliente (22).
-ALTURA_CABECALHO = 102
-ALTURA_INFO_CLIENTE = 54
+# Deriva de _desenhar_cabecalho: conteúdo (90) + respiro até o cliente (24).
+ALTURA_CABECALHO = 114
+ALTURA_INFO_CLIENTE = 56
 
 
 def _cabe_em_uma_pagina(linhas, modo):
@@ -205,7 +205,7 @@ def _desenhar_cabecalho(c, orcamento):
     # A faixa preta ocupa também a margem do topo (vai até a borda da
     # página) — só o conteúdo (logo/texto) fica na parte de baixo da faixa,
     # na mesma altura de antes, respeitando a margem lateral.
-    conteudo_altura = 80
+    conteudo_altura = 90
     banda_altura = MARGEM_TOPO + conteudo_altura
     banda_y = PAGINA_H - banda_altura
 
@@ -214,8 +214,9 @@ def _desenhar_cabecalho(c, orcamento):
     c.setFillColorRGB(0, 0, 0)
     c.rect(0, banda_y, PAGINA_W, banda_altura, stroke=0, fill=1)
 
-    # A logo já tem fundo preto — desenhada direto na banda, sem card atrás.
-    pad = 10
+    # A logo já tem fundo preto — desenhada direto na banda, sem card atrás,
+    # bem encostada na margem esquerda.
+    pad = 6
     logo_arquivo = os.path.join(IMG_DIR, "LogoAgroTech-preto.png")
     logo_w_px, logo_h_px = ImageReader(logo_arquivo).getSize()
     logo_altura = conteudo_altura - 2 * pad
@@ -229,25 +230,25 @@ def _desenhar_cabecalho(c, orcamento):
         mask="auto",
     )
 
-    # Dados de contato em branco, sem caixa, encostados na margem direita.
+    # Dados de contato em branco, sem caixa, bem encostados na margem direita.
     direita_x = MARGEM_X + LARGURA_UTIL
-    topo_texto_y = banda_y + conteudo_altura - 16
-    espaco_linha = 11
+    topo_texto_y = banda_y + conteudo_altura - 18
+    espaco_linha = 13
 
     c.setFillColorRGB(1, 1, 1)
-    c.setFont(FONTE_NEGRITO, 9)
+    c.setFont(FONTE_NEGRITO, 10)
     c.drawRightString(direita_x, topo_texto_y, "AgroTech Mecânica Diesel")
 
-    c.setFont(FONTE, 6.5)
+    c.setFont(FONTE, 7.5)
     c.drawRightString(direita_x, topo_texto_y - espaco_linha, ENDERECO)
     c.drawRightString(direita_x, topo_texto_y - 2 * espaco_linha, CIDADE_UF_CEP)
     c.drawRightString(direita_x, topo_texto_y - 3 * espaco_linha, CNPJ)
 
     linha_contato_y = topo_texto_y - 4 * espaco_linha
-    c.setFont(FONTE_NEGRITO, 8)
+    c.setFont(FONTE_NEGRITO, 9)
     texto_contato = f"{CONTATO_NOME} · {CONTATO_TELEFONE}"
-    largura_contato = pdfmetrics.stringWidth(texto_contato, FONTE_NEGRITO, 8)
-    icone_tamanho = 10
+    largura_contato = pdfmetrics.stringWidth(texto_contato, FONTE_NEGRITO, 9)
+    icone_tamanho = 11
     icone_x = direita_x - largura_contato - icone_tamanho - 3
     c.drawImage(
         os.path.join(IMG_DIR, "whatsapp.png"),
@@ -260,7 +261,7 @@ def _desenhar_cabecalho(c, orcamento):
     c.drawString(icone_x + icone_tamanho + 3, linha_contato_y, texto_contato)
 
     c.setFillColorRGB(0, 0, 0)
-    return banda_y - 22
+    return banda_y - 24
 
 
 def _data_br(data_iso):
@@ -272,30 +273,32 @@ def _data_br(data_iso):
 
 
 def _desenhar_info_cliente(c, orcamento, y):
-    tamanho = 10
-    c.setFont(FONTE_NEGRITO, 14)
+    tamanho = 11
+    coluna_2 = MARGEM_X + LARGURA_UTIL * 0.52
+
+    c.setFont(FONTE_NEGRITO, 16)
     titulo = "ORÇAMENTO"
-    largura_titulo = pdfmetrics.stringWidth(titulo, FONTE_NEGRITO, 14)
+    largura_titulo = pdfmetrics.stringWidth(titulo, FONTE_NEGRITO, 16)
     c.drawString(MARGEM_X + LARGURA_UTIL - largura_titulo, y, titulo)
 
     c.setFont(FONTE, tamanho)
     c.drawString(MARGEM_X, y, f"Cliente: {orcamento['cliente_nome'] or ''}")
 
-    y -= 16
+    y -= 18
     c.drawString(MARGEM_X, y, f"Veículo: {orcamento['veiculo'] or '—'}")
-    c.drawString(MARGEM_X + 260, y, f"Telefone: {orcamento['telefone'] or '—'}")
+    c.drawString(coluna_2, y, f"Telefone: {orcamento['telefone'] or '—'}")
 
-    y -= 16
+    y -= 18
     c.drawString(MARGEM_X, y, f"Cidade: {orcamento['cidade'] or '—'}")
-    c.drawString(MARGEM_X + 260, y, f"Data: {_data_br(orcamento['data'])}")
+    c.drawString(coluna_2, y, f"Data: {_data_br(orcamento['data'])}")
 
-    return y - 18
+    return y - 20
 
 
 def _desenhar_cabecalho_tabela(c, y, modo):
-    """Mesmo alinhamento (texto à esquerda, com 8pt de respiro) e a mesma
-    divisória vertical das linhas da tabela — só com fundo preto e texto
-    branco — pra não parecer colunas de tamanhos diferentes."""
+    """Fundo preto com a mesma divisória vertical das linhas da tabela
+    (pra não parecer colunas de tamanhos diferentes), texto centralizado
+    em cada coluna."""
     altura = ALTURA_CABECALHO_TABELA
     y_base = y - altura
 
@@ -309,8 +312,12 @@ def _desenhar_cabecalho_tabela(c, y, modo):
     c.setFillColorRGB(1, 1, 1)
     c.setFont(FONTE_NEGRITO, modo["fonte"])
     texto_y = y_base + (altura - modo["fonte"]) / 2 + 2
-    c.drawString(MARGEM_X + 8, texto_y, "DESCRIÇÃO")
-    c.drawString(MARGEM_X + COL_DESC + 8, texto_y, "VALOR (R$)")
+
+    x = MARGEM_X
+    for titulo, largura in zip(["DESCRIÇÃO", "VALOR (R$)"], LARGURAS_COLUNAS):
+        largura_texto = pdfmetrics.stringWidth(titulo, FONTE_NEGRITO, modo["fonte"])
+        c.drawString(x + (largura - largura_texto) / 2, texto_y, titulo)
+        x += largura
 
     c.setFillColorRGB(0, 0, 0)
     return y_base
