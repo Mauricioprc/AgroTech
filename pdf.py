@@ -219,9 +219,9 @@ def _desenhar_cabecalho(c, orcamento):
     # A logo já tem fundo preto — desenhada direto na banda, sem card atrás,
     # bem encostada na margem esquerda, próxima do topo da faixa (maior e
     # mais pra cima do que centralizada).
-    pad_x = 4
-    pad_topo = 0
-    pad_baixo = 0
+    pad_x = 20
+    pad_topo = -10
+    pad_baixo = 5
     logo_arquivo = os.path.join(IMG_DIR, "LogoAgroTech-preto.png")
     logo_w_px, logo_h_px = ImageReader(logo_arquivo).getSize()
     logo_altura = conteudo_altura - pad_topo - pad_baixo
@@ -361,9 +361,15 @@ def _desenhar_linha(c, y, altura, linhas_descricao, valor, modo, negrito=False, 
     return y - altura
 
 
-def _desenhar_garantia_e_rodape(c, y):
+def _desenhar_garantia_e_rodape(c, y, orcamento):
     c.setFont(FONTE_NEGRITO, 10)
     c.drawString(MARGEM_X, y - 14, TEXTO_GARANTIA)
+
+    c.setFillColorRGB(0.45, 0.45, 0.45)
+    c.setFont(FONTE, 8)
+    dias = orcamento["validade_dias"] or 15
+    c.drawString(MARGEM_X, y - 30, f"Orçamento válido por {dias} dias")
+    c.setFillColorRGB(0, 0, 0)
 
     banda_altura = 26
     banda_y = MARGEM_BASE
@@ -450,7 +456,7 @@ def gerar_pdf_orcamento(orcamento, itens):
                 rotulo="TOTAL",
             )
 
-            _desenhar_garantia_e_rodape(c, y)
+            _desenhar_garantia_e_rodape(c, y, orcamento)
 
         c.showPage()
 
