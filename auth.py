@@ -97,7 +97,7 @@ def login():
 
         db = get_db()
         usuario = db.execute(
-            "SELECT id, nome_usuario, senha_hash FROM usuarios WHERE nome_usuario = ?",
+            "SELECT id, nome_usuario, senha_hash FROM usuarios WHERE nome_usuario = ? COLLATE NOCASE",
             (nome_usuario,),
         ).fetchone()
 

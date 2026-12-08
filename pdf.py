@@ -112,7 +112,7 @@ def _quebrar_linhas(texto, fonte, tamanho, largura_max):
 
 
 def _descricao_com_quantidade(item):
-    descricao = item["descricao"] or ""
+    descricao = (item["descricao"] or "").upper()
     if item["quantidade"] and item["quantidade"] != 1:
         return f"{item['quantidade']}x {descricao}"
     return descricao
@@ -294,14 +294,14 @@ def _desenhar_info_cliente(c, orcamento, y):
     c.drawString(MARGEM_X + LARGURA_UTIL - largura_titulo, y, titulo)
 
     c.setFont(FONTE, tamanho)
-    c.drawString(MARGEM_X, y, f"Cliente: {orcamento['cliente_nome'] or ''}")
+    c.drawString(MARGEM_X, y, f"Cliente: {(orcamento['cliente_nome'] or '').upper()}")
 
     y -= 18
-    c.drawString(MARGEM_X, y, f"Veículo: {orcamento['veiculo'] or '—'}")
-    c.drawString(coluna_2, y, f"Telefone: {orcamento['telefone'] or '—'}")
+    c.drawString(MARGEM_X, y, f"Veículo: {(orcamento['veiculo'] or '—').upper()}")
+    c.drawString(coluna_2, y, f"Telefone: {(orcamento['telefone'] or '—').upper()}")
 
     y -= 18
-    c.drawString(MARGEM_X, y, f"Cidade: {orcamento['cidade'] or '—'}")
+    c.drawString(MARGEM_X, y, f"Cidade: {(orcamento['cidade'] or '—').upper()}")
     c.drawString(coluna_2, y, f"Data: {_data_br(orcamento['data'])}")
 
     return y - 20

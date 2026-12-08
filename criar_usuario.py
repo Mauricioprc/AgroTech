@@ -56,18 +56,25 @@ def abrir_conexao():
 
 
 def criar_ou_atualizar(conn, nome_usuario, senha):
+    # Login é case-insensitive (ver COLLATE NOCASE em auth.py), então a
+    # verificação de usuário já existente também precisa ser, senão dá pra
+    # criar "Mauricio" e "mauricio" como dois usuários diferentes.
     senha_hash = generate_password_hash(senha)
-    try:
+    existente = conn.execute(
+        "SELECT id FROM usuarios WHERE nome_usuario = ? COLLATE NOCASE",
+        (nome_usuario,),
+    ).fetchone()
+    if existente is None:
         conn.execute(
             "INSERT INTO usuarios (nome_usuario, senha_hash) VALUES (?, ?)",
             (nome_usuario, senha_hash),
         )
         conn.commit()
         print(f"Usuário '{nome_usuario}' criado com sucesso.")
-    except sqlite3.IntegrityError:
+    else:
         conn.execute(
-            "UPDATE usuarios SET senha_hash = ? WHERE nome_usuario = ?",
-            (senha_hash, nome_usuario),
+            "UPDATE usuarios SET senha_hash = ? WHERE id = ?",
+            (senha_hash, existente[0]),
         )
         conn.commit()
         print(f"Usuário '{nome_usuario}' já existia; senha atualizada.")
