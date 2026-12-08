@@ -206,7 +206,7 @@ def _desenhar_cabecalho(c, orcamento):
     # página) — só o conteúdo (logo/texto) fica na parte de baixo da faixa,
     # respeitando a margem lateral. Logo e texto ficam centralizados
     # verticalmente dentro dela (em vez de espremidos lá embaixo).
-    conteudo_altura = 100
+    conteudo_altura = 90
     banda_altura = MARGEM_TOPO + conteudo_altura
     banda_y = PAGINA_H - banda_altura
     centro_y = banda_y + conteudo_altura / 2
@@ -219,9 +219,9 @@ def _desenhar_cabecalho(c, orcamento):
     # A logo já tem fundo preto — desenhada direto na banda, sem card atrás,
     # bem encostada na margem esquerda, próxima do topo da faixa (maior e
     # mais pra cima do que centralizada).
-    pad_x = 6
-    pad_topo = 4
-    pad_baixo = 14
+    pad_x = 4
+    pad_topo = 0
+    pad_baixo = 0
     logo_arquivo = os.path.join(IMG_DIR, "LogoAgroTech-preto.png")
     logo_w_px, logo_h_px = ImageReader(logo_arquivo).getSize()
     logo_altura = conteudo_altura - pad_topo - pad_baixo
