@@ -217,16 +217,19 @@ def _desenhar_cabecalho(c, orcamento):
     c.rect(0, banda_y, PAGINA_W, banda_altura, stroke=0, fill=1)
 
     # A logo já tem fundo preto — desenhada direto na banda, sem card atrás,
-    # bem encostada na margem esquerda, centralizada na altura da faixa.
-    pad = 10
+    # bem encostada na margem esquerda, próxima do topo da faixa (maior e
+    # mais pra cima do que centralizada).
+    pad_x = 6
+    pad_topo = 4
+    pad_baixo = 14
     logo_arquivo = os.path.join(IMG_DIR, "LogoAgroTech-preto.png")
     logo_w_px, logo_h_px = ImageReader(logo_arquivo).getSize()
-    logo_altura = conteudo_altura - 2 * pad
+    logo_altura = conteudo_altura - pad_topo - pad_baixo
     logo_largura = logo_altura * logo_w_px / logo_h_px
     c.drawImage(
         logo_arquivo,
-        MARGEM_X + pad,
-        centro_y - logo_altura / 2,
+        MARGEM_X + pad_x,
+        banda_y + pad_baixo,
         width=logo_largura,
         height=logo_altura,
         mask="auto",
@@ -234,10 +237,10 @@ def _desenhar_cabecalho(c, orcamento):
 
     # Dados de contato em branco, sem caixa, bem encostados na margem direita.
     # Só 4 linhas (endereço e cidade/CEP juntos numa linha só) pra não ficar
-    # apertado, e o bloco inteiro centralizado verticalmente na faixa.
+    # apertado, bloco um pouco acima do centro da faixa.
     direita_x = MARGEM_X + LARGURA_UTIL
     espaco_linha = 15
-    linha1_y = centro_y + 1.5 * espaco_linha
+    linha1_y = centro_y + 2.2 * espaco_linha
 
     c.setFillColorRGB(1, 1, 1)
     c.setFont(FONTE_NEGRITO, 13)
@@ -250,20 +253,24 @@ def _desenhar_cabecalho(c, orcamento):
     c.drawRightString(direita_x, linha1_y - 2 * espaco_linha, CNPJ)
 
     linha_contato_y = linha1_y - 3 * espaco_linha
-    c.setFont(FONTE_NEGRITO, 10.5)
+    fonte_contato = 10.5
+    c.setFont(FONTE_NEGRITO, fonte_contato)
     texto_contato = f"{CONTATO_NOME} · {CONTATO_TELEFONE}"
-    largura_contato = pdfmetrics.stringWidth(texto_contato, FONTE_NEGRITO, 10.5)
-    icone_tamanho = 13
-    icone_x = direita_x - largura_contato - icone_tamanho - 4
+    largura_contato = pdfmetrics.stringWidth(texto_contato, FONTE_NEGRITO, fonte_contato)
+    icone_tamanho = 17
+    icone_x = direita_x - largura_contato - icone_tamanho - 5
+    # Ícone centralizado na altura do texto (texto sobe ~70% do seu tamanho
+    # a partir da linha de base; o ícone desce a diferença pra ficar no meio).
+    icone_y = linha_contato_y - (icone_tamanho - fonte_contato * 0.7) / 2
     c.drawImage(
         os.path.join(IMG_DIR, "whatsapp.png"),
         icone_x,
-        linha_contato_y - 1.5,
+        icone_y,
         width=icone_tamanho,
         height=icone_tamanho,
         mask="auto",
     )
-    c.drawString(icone_x + icone_tamanho + 4, linha_contato_y, texto_contato)
+    c.drawString(icone_x + icone_tamanho + 5, linha_contato_y, texto_contato)
 
     c.setFillColorRGB(0, 0, 0)
     return banda_y - 24
