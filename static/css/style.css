@@ -38,6 +38,10 @@ button {
 }
 
 /* Login */
+body.pagina-login {
+    background: #000000;
+}
+
 .tela-login {
     min-height: 100vh;
     display: flex;
@@ -58,15 +62,8 @@ button {
     text-align: center;
 }
 
-.login-logo-fundo {
-    background: var(--preto);
-    border-radius: 16px;
-    padding: 20px 28px;
-    display: inline-flex;
-}
-
 .login-logo {
-    width: 220px;
+    width: 240px;
     height: auto;
     object-fit: contain;
 }
@@ -74,7 +71,7 @@ button {
 .login-topo p {
     margin: 0;
     font-size: 17px;
-    color: var(--cinza-texto);
+    color: #C7CCD4;
 }
 
 .login-form {
@@ -93,6 +90,10 @@ button {
     font-size: 15px;
     font-weight: 600;
     color: #3B4351;
+}
+
+.tela-login .campo label {
+    color: #FFFFFF;
 }
 
 .campo input,
@@ -127,6 +128,12 @@ input[type="search"] {
     margin-top: 6px;
     background: var(--preto);
     color: #FFFFFF;
+}
+
+.botao-amarelo {
+    margin-top: 6px;
+    background: var(--amarelo);
+    color: var(--preto);
 }
 
 /* Topo (header) comum */
