@@ -111,28 +111,34 @@ Tabelas mínimas:
 6. **Configurações (simples):** validade padrão, Baixar backup.
 
 ## PDF
-- A4. Cabeçalho com a logo do AgroTech grande (sem nome repetido ao lado,
-  ver seção Visual) e logos de marcas parceiras (New Holland, Bosch, Case
-  IH, CAT, Delphi — os mesmos PNGs do MagelaDiesel, reaproveitados em
-  `static/img/`). Ao lado da logo, 3 linhas (constantes em `pdf.py`):
-  - `ENDERECO_LINHA_1`: Av. Dona Alzira Vieira, n° 462, Bairro: Magnólia
-  - `ENDERECO_LINHA_2`: Boa Esperança - MG 37170-000 · CNPJ 66.091.461/0001-25
-  - Ícone do WhatsApp (`static/img/whatsapp.png`) + `CONTATO_NOME` ("Lucas")
-    + `CONTATO_TELEFONE` ("(35) 9.8892-2507") — contato direto em frente ao
-    telefone, como pedido pelo Maurício.
-- Título **"ORÇAMENTO"** à direita da linha do NOME. Campos: Nome, Telefone,
-  Cidade, Veículo, Data.
-- Tabela: Qtd · Descrição · Valor. Linhas em branco pautadas **só preenchem o
-  espaço que sobrar** (como no papel).
-- **SUBTOTAL** (dos itens) e **TOTAL** final (igual ao subtotal, não há mais
-  item fixo de serviço somado depois).
-- Abaixo da última linha da tabela: **"Garantia de 90 dias por Defeito de
-  Fábrica"** — herdado do MagelaDiesel; **confirmar com o dono da oficina**
-  se esse prazo/texto de garantia se aplica ao AgroTech antes de considerar
-  definitivo.
-- Rodapé: à esquerda, em **cinza claro**, "Orçamento válido por 15 dias"
-  (padrão 15, ajustável nas configurações); à direita "Obrigado! Volte
-  Sempre!".
+- Modelo visual: o **talão de papel pré-impresso real do AgroTech** (foto
+  enviada pelo Maurício), não mais o layout herdado do MagelaDiesel.
+- Cabeçalho: banda preta arredondada no topo. À esquerda, etiqueta branca
+  com a logo (`static/img/LogoAgroTech.png`, já traz o nome escrito — ver
+  seção Visual). À direita, caixa cinza-escuro com texto branco: nome
+  "AgroTech Mecânica Diesel", endereço, cidade/UF/CEP, CNPJ, e ícone do
+  WhatsApp (`static/img/whatsapp.png`) + `CONTATO_NOME` ("Lucas") +
+  `CONTATO_TELEFONE` ("(35) 9.8892-2507"). Constantes em `pdf.py`:
+  `ENDERECO`, `CIDADE_UF_CEP`, `CNPJ`, `CONTATO_NOME`, `CONTATO_TELEFONE`.
+- **Sem logos de marcas parceiras** (New Holland, Bosch, Case IH, CAT,
+  Delphi): o talão real do AgroTech não tem essas logos — pendência das
+  versões anteriores agora resolvida (confirmado pelo próprio modelo).
+- Campos do cliente em lista vertical: "Cliente:", "Veículo:" + "Telefone:",
+  "Cidade:" + "Data:". Título **"ORÇAMENTO"** à direita, na linha do
+  "Cliente:". Sem o campo "Horímetro" do talão de papel (não existe no
+  sistema, por pedido do Maurício).
+- Tabela com **2 colunas**: "DESCRIÇÃO" (quantidade >1 vira prefixo
+  `"2x ..."` dentro da descrição) e "VALOR (R$)" (valor já multiplicado pela
+  quantidade). Cabeçalho da tabela com fundo preto e texto branco. Linhas em
+  branco pautadas **só preenchem o espaço que sobrar** (como no papel).
+- **Só TOTAL** (sem linha de SUBTOTAL — o talão real não mostra subtotal).
+- Abaixo da tabela: **"Garantia de 90 dias por defeito de montagem"** (texto
+  definido pelo Maurício, substituiu o antigo "por Defeito de Fábrica"
+  herdado do MagelaDiesel — considerar definitivo).
+- Rodapé: linha pequena cinza "Orçamento válido por N dias" (padrão 15,
+  ajustável nas configurações) seguida de uma **banda preta arredondada**
+  com o texto branco centralizado **"AGRADECEMOS A PREFERÊNCIA."**
+  (substituiu o antigo "Obrigado! Volte Sempre!").
 - **Regra de ajuste automático para caber na página:** igual ao MagelaDiesel
   (ver `pdf.py`): tamanho normal → compacto → segunda página, com cabeçalho
   da tabela repetido e "Pág. 1/2".
@@ -169,10 +175,5 @@ Tabelas mínimas:
   PDF) com testes automatizados simples.
 
 ## Pendências a confirmar antes de produção (não assumir)
-- Uso das logos de marcas de terceiros no cabeçalho (New Holland, Bosch, Case
-  IH, CAT, Delphi) continua igual ao MagelaDiesel — confirmar que isso
-  também se aplica ao ramo/clientela do AgroTech.
-- Texto/prazo de garantia (herdado: "90 dias por Defeito de Fábrica") — a
-  confirmar com o dono da oficina.
 - Regra atual de renovação/expiração do app no plano grátis do
   PythonAnywhere e se o HTTPS do subdomínio está ativo.
