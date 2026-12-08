@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block titulo %}Orçamento salvo{% endblock %}
+{% block conteudo %}
+<div class="tela tela-detalhe">
+    <header class="topo">
+        <a href="{{ url_for('orcamentos.lista') }}" aria-label="Voltar para a lista" class="botao-voltar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </a>
+        <h1>Orçamento salvo</h1>
+    </header>
+    <main class="detalhe-conteudo">
+        {% if orcamento.enviado_em_formatado or orcamento.mostrar_editado_em %}
+        <div class="cartao detalhe-nota-cartao">
+            <div class="detalhe-nota">
+                {% if orcamento.enviado_em_formatado %}
+                <p>
+                    Enviado ao cliente em {{ orcamento.enviado_em_formatado }}.
+                    <a href="{{ url_for('orcamentos.pdf_enviado', orcamento_id=orcamento.id) }}" target="_blank">Ver PDF enviado</a>
+                </p>
+                {% endif %}
+                {% if orcamento.mostrar_editado_em %}
+                <p>Editado em {{ orcamento.editado_em_formatado }}.</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="detalhe-grade">
+            <div class="detalhe-coluna-acoes">
+                <div class="botoes-acao">
+                    <button
+                        type="button"
+                        id="botao-whatsapp"
+                        class="botao botao-whatsapp"
+                        data-url-pdf="{{ url_for('orcamentos.pdf', orcamento_id=orcamento.id) }}"
+                        data-url-marcar-enviado="{{ url_for('orcamentos.marcar_enviado', orcamento_id=orcamento.id) }}"
+                        data-csrf="{{ csrf_token() }}"
+                        data-nome-arquivo="{{ orcamento.nome_arquivo_pdf }}"
+                        data-telefone="{{ orcamento.telefone or '' }}"
+                    >
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>
+                        Enviar por WhatsApp
+                    </button>
+                    <p id="whatsapp-status" class="texto-status" hidden></p>
+                    <a href="{{ url_for('orcamentos.pdf', orcamento_id=orcamento.id) }}" target="_blank" class="botao botao-contorno">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M6 14h12v7H6z"/></svg>
+                        Baixar PDF
+                    </a>
+                    <div class="botoes-linha">
+                        <a href="{{ url_for('orcamentos.editar', orcamento_id=orcamento.id) }}" class="botao botao-secundario">Editar</a>
+                        <button type="button" id="botao-excluir" class="botao botao-perigo">Excluir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detalhe-coluna-pdf">
+                <div class="pdf-preview-wrap">
+                    <img
+                        src="{{ url_for('orcamentos.preview_png', orcamento_id=orcamento.id) }}"
+                        class="pdf-preview"
+                        alt="Pré-visualização do orçamento pronto"
+                    >
+                </div>
+                <a href="{{ url_for('orcamentos.pdf', orcamento_id=orcamento.id) }}" target="_blank" class="pdf-preview-abrir">
+                    Imprimir ou abrir o PDF original
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal-excluir" class="modal-fundo" hidden>
+        <div role="alertdialog" aria-label="Confirmar exclusão" class="modal-folha">
+            <div class="modal-titulo">Excluir este orçamento?</div>
+            <div class="modal-texto">O orçamento de {{ orcamento.cliente_nome }} ({{ orcamento.data_formatada }}) sai da lista e não dá para desfazer.</div>
+            <form method="post" action="{{ url_for('orcamentos.excluir', orcamento_id=orcamento.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="botao botao-perigo-solido">Sim, excluir</button>
+            </form>
+            <button type="button" id="botao-cancelar-exclusao" class="botao botao-secundario">Cancelar</button>
+        </div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='js/detalhe.js') }}"></script>
+{% endblock %}
