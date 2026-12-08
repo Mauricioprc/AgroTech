@@ -155,8 +155,8 @@ def _altura_disponivel_para_itens(modo, com_bloco_final):
     return disponivel
 
 
-# Deriva de _desenhar_cabecalho: conteúdo (90) + respiro até o cliente (24).
-ALTURA_CABECALHO = 114
+# Deriva de _desenhar_cabecalho: conteúdo (100) + respiro até o cliente (24).
+ALTURA_CABECALHO = 124
 ALTURA_INFO_CLIENTE = 56
 
 
@@ -204,10 +204,12 @@ def _desenhar_cabecalho(c, orcamento):
     """
     # A faixa preta ocupa também a margem do topo (vai até a borda da
     # página) — só o conteúdo (logo/texto) fica na parte de baixo da faixa,
-    # na mesma altura de antes, respeitando a margem lateral.
-    conteudo_altura = 90
+    # respeitando a margem lateral. Logo e texto ficam centralizados
+    # verticalmente dentro dela (em vez de espremidos lá embaixo).
+    conteudo_altura = 100
     banda_altura = MARGEM_TOPO + conteudo_altura
     banda_y = PAGINA_H - banda_altura
+    centro_y = banda_y + conteudo_altura / 2
 
     # Preto puro (0,0,0), igual ao fundo da logo, pra não aparecer uma
     # borda/retângulo em volta dela.
@@ -215,8 +217,8 @@ def _desenhar_cabecalho(c, orcamento):
     c.rect(0, banda_y, PAGINA_W, banda_altura, stroke=0, fill=1)
 
     # A logo já tem fundo preto — desenhada direto na banda, sem card atrás,
-    # bem encostada na margem esquerda.
-    pad = 6
+    # bem encostada na margem esquerda, centralizada na altura da faixa.
+    pad = 10
     logo_arquivo = os.path.join(IMG_DIR, "LogoAgroTech-preto.png")
     logo_w_px, logo_h_px = ImageReader(logo_arquivo).getSize()
     logo_altura = conteudo_altura - 2 * pad
@@ -224,32 +226,35 @@ def _desenhar_cabecalho(c, orcamento):
     c.drawImage(
         logo_arquivo,
         MARGEM_X + pad,
-        banda_y + pad,
+        centro_y - logo_altura / 2,
         width=logo_largura,
         height=logo_altura,
         mask="auto",
     )
 
     # Dados de contato em branco, sem caixa, bem encostados na margem direita.
+    # Só 4 linhas (endereço e cidade/CEP juntos numa linha só) pra não ficar
+    # apertado, e o bloco inteiro centralizado verticalmente na faixa.
     direita_x = MARGEM_X + LARGURA_UTIL
-    topo_texto_y = banda_y + conteudo_altura - 18
-    espaco_linha = 13
+    espaco_linha = 15
+    linha1_y = centro_y + 1.5 * espaco_linha
 
     c.setFillColorRGB(1, 1, 1)
-    c.setFont(FONTE_NEGRITO, 10)
-    c.drawRightString(direita_x, topo_texto_y, "AgroTech Mecânica Diesel")
+    c.setFont(FONTE_NEGRITO, 13)
+    c.drawRightString(direita_x, linha1_y, "AgroTech Mecânica Diesel")
 
-    c.setFont(FONTE, 7.5)
-    c.drawRightString(direita_x, topo_texto_y - espaco_linha, ENDERECO)
-    c.drawRightString(direita_x, topo_texto_y - 2 * espaco_linha, CIDADE_UF_CEP)
-    c.drawRightString(direita_x, topo_texto_y - 3 * espaco_linha, CNPJ)
+    c.setFont(FONTE, 9)
+    c.drawRightString(
+        direita_x, linha1_y - espaco_linha, f"{ENDERECO} – {CIDADE_UF_CEP}"
+    )
+    c.drawRightString(direita_x, linha1_y - 2 * espaco_linha, CNPJ)
 
-    linha_contato_y = topo_texto_y - 4 * espaco_linha
-    c.setFont(FONTE_NEGRITO, 9)
+    linha_contato_y = linha1_y - 3 * espaco_linha
+    c.setFont(FONTE_NEGRITO, 10.5)
     texto_contato = f"{CONTATO_NOME} · {CONTATO_TELEFONE}"
-    largura_contato = pdfmetrics.stringWidth(texto_contato, FONTE_NEGRITO, 9)
-    icone_tamanho = 11
-    icone_x = direita_x - largura_contato - icone_tamanho - 3
+    largura_contato = pdfmetrics.stringWidth(texto_contato, FONTE_NEGRITO, 10.5)
+    icone_tamanho = 13
+    icone_x = direita_x - largura_contato - icone_tamanho - 4
     c.drawImage(
         os.path.join(IMG_DIR, "whatsapp.png"),
         icone_x,
@@ -258,7 +263,7 @@ def _desenhar_cabecalho(c, orcamento):
         height=icone_tamanho,
         mask="auto",
     )
-    c.drawString(icone_x + icone_tamanho + 3, linha_contato_y, texto_contato)
+    c.drawString(icone_x + icone_tamanho + 4, linha_contato_y, texto_contato)
 
     c.setFillColorRGB(0, 0, 0)
     return banda_y - 24
