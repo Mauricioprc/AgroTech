@@ -64,8 +64,9 @@ ALTURA_CABECALHO_TABELA = 18
 ALTURA_GARANTIA = 20
 ALTURA_RODAPE = 24
 ENDERECO_LINHA_1 = "Av. Dona Alzira Vieira, n° 462, Bairro: Magnólia"
-ENDERECO_LINHA_2 = "Boa Esperança - MG 37170-000 · Tel.: (35) 9.8892-2507"
-ENDERECO_LINHA_3 = "CNPJ 66.091.461/0001-25"
+ENDERECO_LINHA_2 = "Boa Esperança - MG 37170-000 · CNPJ 66.091.461/0001-25"
+CONTATO_NOME = "Lucas"
+CONTATO_TELEFONE = "(35) 9.8892-2507"
 
 # duas linhas: a primeira (alinhada com o nome/endereço) com 3 marcas, a
 # segunda, embaixo, centralizada, com as outras 2.
@@ -165,7 +166,7 @@ def _altura_disponivel_para_itens(modo, com_bloco_final):
     return disponivel
 
 
-ALTURA_CABECALHO = 70
+ALTURA_CABECALHO = 87  # altura_logo (52) + o espaço fixo abaixo dela até o NOME
 ALTURA_INFO_CLIENTE = 54
 
 
@@ -206,13 +207,12 @@ def _paginar(linhas, modo):
     return paginas
 
 
-NOME_EMPRESA = "AGROTECH MECÂNICA DIESEL"
-
-
 def _desenhar_cabecalho(c, orcamento):
     y = PAGINA_H - MARGEM_TOPO
     logo_empresa = os.path.join(IMG_DIR, "LogoAgroTech.png")
-    altura_logo = 34
+    # A logo já traz o nome "AgroTech Mecânica Diesel" desenhado nela — sem
+    # repetir em texto ao lado, só a logo (maior) + endereço/contato.
+    altura_logo = 52
     largura_logo = altura_logo * ImageReader(logo_empresa).getSize()[0] / ImageReader(logo_empresa).getSize()[1]
     c.drawImage(
         logo_empresa,
@@ -224,21 +224,35 @@ def _desenhar_cabecalho(c, orcamento):
     )
 
     texto_x = MARGEM_X + largura_logo + 10
-    c.setFont(FONTE_NEGRITO, 9)
-    texto_y = y - 9
-    c.drawString(texto_x, texto_y, NOME_EMPRESA)
-    largura_titulo = pdfmetrics.stringWidth(NOME_EMPRESA, FONTE_NEGRITO, 9)
-    c.line(texto_x, texto_y - 1.5, texto_x + largura_titulo, texto_y - 1.5)
+    centro_y = y - altura_logo / 2
+    espaco_linha = 11
+    linha1_y = centro_y + espaco_linha
+    linha2_y = centro_y
+    linha3_y = centro_y - espaco_linha
 
     c.setFont(FONTE_ITALICO, 7)
-    c.drawString(texto_x, texto_y - 10, ENDERECO_LINHA_1)
-    c.drawString(texto_x, texto_y - 18, ENDERECO_LINHA_2)
-    c.drawString(texto_x, texto_y - 26, ENDERECO_LINHA_3)
+    c.drawString(texto_x, linha1_y, ENDERECO_LINHA_1)
+    c.drawString(texto_x, linha2_y, ENDERECO_LINHA_2)
+
+    icone_tamanho = 9
+    icone_whatsapp = os.path.join(IMG_DIR, "whatsapp.png")
+    c.drawImage(
+        icone_whatsapp,
+        texto_x,
+        linha3_y - 1.5,
+        width=icone_tamanho,
+        height=icone_tamanho,
+        mask="auto",
+    )
+    texto_contato = f"{CONTATO_NOME} · {CONTATO_TELEFONE}"
+    texto_contato_x = texto_x + icone_tamanho + 3
+    c.setFont(FONTE_NEGRITO_ITALICO, 7)
+    c.drawString(texto_contato_x, linha3_y, texto_contato)
+
     largura_endereco = max(
-        largura_titulo,
         pdfmetrics.stringWidth(ENDERECO_LINHA_1, FONTE_ITALICO, 7),
         pdfmetrics.stringWidth(ENDERECO_LINHA_2, FONTE_ITALICO, 7),
-        pdfmetrics.stringWidth(ENDERECO_LINHA_3, FONTE_ITALICO, 7),
+        icone_tamanho + 3 + pdfmetrics.stringWidth(texto_contato, FONTE_NEGRITO_ITALICO, 7),
     )
 
     # logos das marcas em 2 linhas: New Holland/Bosch/Case IH em cima,

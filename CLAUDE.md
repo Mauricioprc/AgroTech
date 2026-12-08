@@ -77,8 +77,17 @@ Tabelas mínimas:
 - Sem importação inicial: a lista de descrições começa **vazia** e aprende
   com o uso.
 
+## Visual
+- Paleta da marca: **preto** (`--preto`, textos de destaque, ícones, bordas,
+  botões) e **amarelo** (`--amarelo`, só em fundos sólidos de destaque, ex. o
+  quadro "Fazer orçamento" na Início) — nada de azul.
+- A logo (`static/img/LogoAgroTech.png`) já traz o nome "AgroTech Mecânica
+  Diesel" escrito nela: não repetir o nome em texto ao lado/abaixo da logo
+  (login, Início, cabeçalho do PDF) — só a logo, grande.
+
 ## Telas (mobile-first, 390px de largura de referência)
-1. **Entrar:** logo, "AgroTech", Usuário, Senha, botão Entrar.
+1. **Entrar:** logo grande (sem texto "AgroTech" repetido), Usuário, Senha,
+   botão Entrar.
 2. **Início:** dois quadrados grandes: **"Fazer orçamento"** e **"Ver
    orçamentos antigos"**. Botão Sair.
 3. **Orçamentos antigos:** busca única (nome, telefone, cidade, veículo),
@@ -102,16 +111,15 @@ Tabelas mínimas:
 6. **Configurações (simples):** validade padrão, Baixar backup.
 
 ## PDF
-- A4. Cabeçalho compacto com logo AgroTech e logos de marcas parceiras (New
-  Holland, Bosch, Case IH, CAT, Delphi — os mesmos PNGs do MagelaDiesel,
-  reaproveitados em `static/img/`), nome "AGROTECH MECÂNICA DIESEL", endereço,
-  telefone e CNPJ (3 linhas, constantes `ENDERECO_LINHA_1`/`2`/`3` em
-  `pdf.py`):
-  - Av. Dona Alzira Vieira, n° 462, Bairro: Magnólia
-  - Boa Esperança - MG 37170-000 · Tel.: (35) 9.8892-2507
-  - CNPJ 66.091.461/0001-25
-  - Logo definitiva do AgroTech (fundo branco, `static/img/LogoAgroTech.png`)
-    já aplicada no cabeçalho do PDF, na tela de login e na Início.
+- A4. Cabeçalho com a logo do AgroTech grande (sem nome repetido ao lado,
+  ver seção Visual) e logos de marcas parceiras (New Holland, Bosch, Case
+  IH, CAT, Delphi — os mesmos PNGs do MagelaDiesel, reaproveitados em
+  `static/img/`). Ao lado da logo, 3 linhas (constantes em `pdf.py`):
+  - `ENDERECO_LINHA_1`: Av. Dona Alzira Vieira, n° 462, Bairro: Magnólia
+  - `ENDERECO_LINHA_2`: Boa Esperança - MG 37170-000 · CNPJ 66.091.461/0001-25
+  - Ícone do WhatsApp (`static/img/whatsapp.png`) + `CONTATO_NOME` ("Lucas")
+    + `CONTATO_TELEFONE` ("(35) 9.8892-2507") — contato direto em frente ao
+    telefone, como pedido pelo Maurício.
 - Título **"ORÇAMENTO"** à direita da linha do NOME. Campos: Nome, Telefone,
   Cidade, Veículo, Data.
 - Tabela: Qtd · Descrição · Valor. Linhas em branco pautadas **só preenchem o
