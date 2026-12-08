@@ -202,18 +202,23 @@ def _desenhar_cabecalho(c, orcamento):
     à esquerda, e os dados de contato em branco encostados na margem
     direita, sem caixa nem etiqueta por trás.
     """
-    y_topo = PAGINA_H - MARGEM_TOPO
-    banda_altura = 80
-    banda_y = y_topo - banda_altura
+    # A faixa preta ocupa também a margem do topo (vai até a borda da
+    # página) — só o conteúdo (logo/texto) fica na parte de baixo da faixa,
+    # na mesma altura de antes, respeitando a margem lateral.
+    conteudo_altura = 80
+    banda_altura = MARGEM_TOPO + conteudo_altura
+    banda_y = PAGINA_H - banda_altura
 
-    c.setFillColorRGB(*COR_PRETO)
-    c.rect(MARGEM_X, banda_y, LARGURA_UTIL, banda_altura, stroke=0, fill=1)
+    # Preto puro (0,0,0), igual ao fundo da logo, pra não aparecer uma
+    # borda/retângulo em volta dela.
+    c.setFillColorRGB(0, 0, 0)
+    c.rect(0, banda_y, PAGINA_W, banda_altura, stroke=0, fill=1)
 
     # A logo já tem fundo preto — desenhada direto na banda, sem card atrás.
     pad = 10
     logo_arquivo = os.path.join(IMG_DIR, "LogoAgroTech-preto.png")
     logo_w_px, logo_h_px = ImageReader(logo_arquivo).getSize()
-    logo_altura = banda_altura - 2 * pad
+    logo_altura = conteudo_altura - 2 * pad
     logo_largura = logo_altura * logo_w_px / logo_h_px
     c.drawImage(
         logo_arquivo,
@@ -226,7 +231,7 @@ def _desenhar_cabecalho(c, orcamento):
 
     # Dados de contato em branco, sem caixa, encostados na margem direita.
     direita_x = MARGEM_X + LARGURA_UTIL
-    topo_texto_y = banda_y + banda_altura - 16
+    topo_texto_y = banda_y + conteudo_altura - 16
     espaco_linha = 11
 
     c.setFillColorRGB(1, 1, 1)
@@ -288,24 +293,27 @@ def _desenhar_info_cliente(c, orcamento, y):
 
 
 def _desenhar_cabecalho_tabela(c, y, modo):
-    x = MARGEM_X
+    """Mesmo alinhamento (texto à esquerda, com 8pt de respiro) e a mesma
+    divisória vertical das linhas da tabela — só com fundo preto e texto
+    branco — pra não parecer colunas de tamanhos diferentes."""
+    altura = ALTURA_CABECALHO_TABELA
+    y_base = y - altura
+
     c.setFillColorRGB(*COR_PRETO)
-    c.rect(x, y - ALTURA_CABECALHO_TABELA, LARGURA_UTIL, ALTURA_CABECALHO_TABELA, stroke=0, fill=1)
+    c.rect(MARGEM_X, y_base, LARGURA_UTIL, altura, stroke=0, fill=1)
+
+    c.setStrokeColorRGB(1, 1, 1)
+    c.line(MARGEM_X + COL_DESC, y_base, MARGEM_X + COL_DESC, y)
+    c.setStrokeColorRGB(0, 0, 0)
+
     c.setFillColorRGB(1, 1, 1)
     c.setFont(FONTE_NEGRITO, modo["fonte"])
-
-    titulos = ["DESCRIÇÃO", "VALOR (R$)"]
-    for titulo, largura in zip(titulos, LARGURAS_COLUNAS):
-        largura_texto = pdfmetrics.stringWidth(titulo, FONTE_NEGRITO, modo["fonte"])
-        c.drawString(
-            x + (largura - largura_texto) / 2,
-            y - ALTURA_CABECALHO_TABELA + (ALTURA_CABECALHO_TABELA - modo["fonte"]) / 2 + 2,
-            titulo,
-        )
-        x += largura
+    texto_y = y_base + (altura - modo["fonte"]) / 2 + 2
+    c.drawString(MARGEM_X + 8, texto_y, "DESCRIÇÃO")
+    c.drawString(MARGEM_X + COL_DESC + 8, texto_y, "VALOR (R$)")
 
     c.setFillColorRGB(0, 0, 0)
-    return y - ALTURA_CABECALHO_TABELA
+    return y_base
 
 
 def _desenhar_linha(c, y, altura, linhas_descricao, valor, modo, negrito=False, rotulo=None):
