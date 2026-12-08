@@ -161,12 +161,6 @@ Tabelas mínimas:
   PDF) com testes automatizados simples.
 
 ## Pendências a confirmar antes de produção (não assumir)
-- **Ícones do PWA** (`static/img/apple-touch-icon.png`, `icon-192.png`,
-  `icon-512.png`) ainda são os quadrados recortados do MagelaDiesel — a logo
-  do AgroTech é um retângulo largo (tractor + texto), então recortar pra
-  quadrado precisa de uma composição (ex.: só o ícone da engrenagem/chave, ou
-  um fundo colorido atrás do retrato) — decisão visual que fica pra quando o
-  Maurício quiser ajustar.
 - Uso das logos de marcas de terceiros no cabeçalho (New Holland, Bosch, Case
   IH, CAT, Delphi) continua igual ao MagelaDiesel — confirmar que isso
   também se aplica ao ramo/clientela do AgroTech.

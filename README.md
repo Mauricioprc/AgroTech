@@ -8,7 +8,7 @@ os itens em branco.
 Fases concluídas: estrutura/banco/login (1), formulário de orçamento (2), geração do PDF (3), WhatsApp/impressão (4), backup/configurações/deploy (5).
 
 **Pendências antes de produção:** ver seção de pendências no
-[CLAUDE.md](CLAUDE.md) (ícones do PWA ainda recortados do MagelaDiesel).
+[CLAUDE.md](CLAUDE.md).
 
 ## Rodando localmente
 
