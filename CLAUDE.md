@@ -110,11 +110,8 @@ Tabelas mínimas:
   - Av. Dona Alzira Vieira, n° 462, Bairro: Magnólia
   - Boa Esperança - MG 37170-000 · Tel.: (35) 9.8892-2507
   - CNPJ 66.091.461/0001-25
-  - **PENDENTE:** logo real do AgroTech ainda não foi aplicada (hoje
-    `static/img/LogoAgroTech.png` é um placeholder copiado do MagelaDiesel).
-    A logo definitiva (fundo branco) foi mandada pelo Maurício mas só
-    chegou como imagem inline no chat, sem arquivo no disco acessível —
-    falta recebê-la como arquivo e salvar em `static/img/LogoAgroTech.png`.
+  - Logo definitiva do AgroTech (fundo branco, `static/img/LogoAgroTech.png`)
+    já aplicada no cabeçalho do PDF, na tela de login e na Início.
 - Título **"ORÇAMENTO"** à direita da linha do NOME. Campos: Nome, Telefone,
   Cidade, Veículo, Data.
 - Tabela: Qtd · Descrição · Valor. Linhas em branco pautadas **só preenchem o
@@ -164,9 +161,12 @@ Tabelas mínimas:
   PDF) com testes automatizados simples.
 
 ## Pendências a confirmar antes de produção (não assumir)
-- **Logo real do AgroTech** (hoje placeholder em `static/img/LogoAgroTech.png`,
-  copiado do MagelaDiesel) — recebida como imagem no chat, falta chegar como
-  arquivo pra ser salva no projeto.
+- **Ícones do PWA** (`static/img/apple-touch-icon.png`, `icon-192.png`,
+  `icon-512.png`) ainda são os quadrados recortados do MagelaDiesel — a logo
+  do AgroTech é um retângulo largo (tractor + texto), então recortar pra
+  quadrado precisa de uma composição (ex.: só o ícone da engrenagem/chave, ou
+  um fundo colorido atrás do retrato) — decisão visual que fica pra quando o
+  Maurício quiser ajustar.
 - Uso das logos de marcas de terceiros no cabeçalho (New Holland, Bosch, Case
   IH, CAT, Delphi) continua igual ao MagelaDiesel — confirmar que isso
   também se aplica ao ramo/clientela do AgroTech.
