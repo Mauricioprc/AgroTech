@@ -155,17 +155,19 @@ input[type="search"] {
     flex: 1;
 }
 
-.topo-logo-fundo {
-    background: var(--preto);
+.topo-inicio {
+    background: #000000;
+    border-bottom: none;
     border-top: 4px solid var(--amarelo);
-    border-radius: 0 0 8px 8px;
-    padding: 4px 10px 2px;
-    display: inline-flex;
+}
+
+.topo-inicio .link-botao {
+    color: #FFFFFF;
 }
 
 .topo-logo {
-    width: 60px;
-    height: 48px;
+    width: 64px;
+    height: 56px;
     object-fit: contain;
 }
 
