@@ -58,16 +58,6 @@
         });
     }
 
-    function aplicarMascaraQuantidade(input) {
-        input.setAttribute("inputmode", "numeric");
-        input.addEventListener("input", function () {
-            var digitos = apenasDigitos(input.value).replace(/^0+(?=\d)/, "").slice(0, 3);
-            input.value = digitos;
-            recalcularTotais();
-            agendarRascunho();
-        });
-    }
-
     // Telefone: DDD é opcional. Sem DDD (até 9 dígitos) fica "9.8888-9999"
     // (ou "8888-9999" se for fixo, com só 8 dígitos); com DDD (10 ou 11
     // dígitos no total) acrescenta "(35) " na frente.
@@ -116,18 +106,13 @@
             subtotal += total;
         });
 
-        var subtotalEl = document.getElementById("subtotal-exibicao");
         var totalEl = document.getElementById("total-exibicao");
-        if (subtotalEl) {
-            subtotalEl.textContent = "R$ " + formatarReais(subtotal);
-        }
         if (totalEl) {
             totalEl.textContent = "R$ " + formatarReais(subtotal);
         }
     }
 
     function aplicarMascarasNaLinha(linha) {
-        aplicarMascaraQuantidade(linha.querySelector(".campo-quantidade"));
         aplicarMascaraDinheiro(linha.querySelector(".campo-preco"));
         var descricaoInput = linha.querySelector(".campo-descricao");
         descricaoInput.addEventListener("input", agendarRascunho);
@@ -467,8 +452,41 @@
         }
     }
 
+    // Enter não deve enviar o formulário (ia direto pra tela do orçamento
+    // salvo) — em vez disso, pula pro próximo campo, como um "Tab".
+    function elementosFocaveisDoForm(form) {
+        var selector = 'input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled])';
+        return Array.prototype.filter.call(form.querySelectorAll(selector), function (el) {
+            return el.offsetParent !== null;
+        });
+    }
+
+    function inicializarNavegacaoEnter() {
+        var form = document.getElementById("form-orcamento");
+        form.addEventListener("keydown", function (evento) {
+            if (evento.key !== "Enter") {
+                return;
+            }
+            var alvo = evento.target;
+            if (alvo.tagName !== "INPUT" && alvo.tagName !== "SELECT") {
+                return;
+            }
+            evento.preventDefault();
+            var focaveis = elementosFocaveisDoForm(form);
+            var indice = focaveis.indexOf(alvo);
+            var proximo = indice === -1 ? null : focaveis[indice + 1];
+            if (proximo) {
+                proximo.focus();
+                if (proximo.select) {
+                    proximo.select();
+                }
+            }
+        });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         inicializarItens();
+        inicializarNavegacaoEnter();
         inicializarClienteAutofill();
         inicializarVeiculoCopia();
         aplicarMascaraTelefone(document.getElementById("tel"));

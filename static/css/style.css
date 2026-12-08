@@ -511,10 +511,6 @@ input[type="search"] {
     gap: 4px;
 }
 
-.campo-mini:first-child {
-    flex: 0 0 92px;
-}
-
 .campo-mini span {
     font-size: 13px;
     font-weight: 600;

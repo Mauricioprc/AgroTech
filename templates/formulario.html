@@ -64,10 +64,7 @@
                         </button>
                     </div>
                     <div class="item-linha-valores">
-                        <div class="campo-mini">
-                            <span>Quant.</span>
-                            <input type="text" class="campo-quantidade" name="item_quantidade" value="{{ item.quantidade }}" inputmode="numeric" aria-label="Quantidade do item">
-                        </div>
+                        <input type="hidden" class="campo-quantidade" name="item_quantidade" value="{{ item.quantidade }}">
                         <div class="campo-mini">
                             <span>Unitário (R$)</span>
                             <input type="text" class="campo-preco" name="item_preco" value="{{ item.preco_formatado }}" inputmode="numeric" placeholder="0,00" aria-label="Valor unitário do item">
@@ -90,10 +87,7 @@
                         </button>
                     </div>
                     <div class="item-linha-valores">
-                        <div class="campo-mini">
-                            <span>Quant.</span>
-                            <input type="text" class="campo-quantidade" name="item_quantidade" value="1" inputmode="numeric" aria-label="Quantidade do item">
-                        </div>
+                        <input type="hidden" class="campo-quantidade" name="item_quantidade" value="1">
                         <div class="campo-mini">
                             <span>Unitário (R$)</span>
                             <input type="text" class="campo-preco" name="item_preco" value="" inputmode="numeric" placeholder="0,00" aria-label="Valor unitário do item">
@@ -110,10 +104,6 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                 Adicionar item
             </button>
-            <div class="linha-subtotal">
-                <span>Subtotal dos itens</span>
-                <span id="subtotal-exibicao">R$ {{ subtotal_formatado }}</span>
-            </div>
         </section>
 
         </div>
